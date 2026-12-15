@@ -10,7 +10,7 @@
 ### some learning i got from this section -
 - Every row of the X is a input and every column is some feature of it.
 - Each column of a row in the class scores tensor is a class score given to each feature of a single input X[i].
-- Each column of a row in the `out` tensor (after softmax is applied) gives class score probabilities for each feature.
+- Each column of a row in the `prob` tensor (after softmax is applied) gives class score probabilities for each feature.
 - Apply cross entropy loss function to compute the total loss.
 
 and this is the forward pass completed.

@@ -5,6 +5,7 @@
 
 #include "tensor.h"
 #include "forward.h"
+#include "backward.h"
 
 int main() {
 
@@ -33,19 +34,26 @@ int main() {
     mat_print(scores);
 
     // softmax probabilities.
-    Mat out = mat_alloc(3, 4);
-    softmax(out, scores);
+    Mat prob = mat_alloc(3, 4);
+    softmax(prob, scores);
     printf("\nAfter applying softmax: \n");
-    mat_print(out);
+    mat_print(prob);
 
     // cross entropy loss.
     int y[] = {1, 0, 3};
-    float loss = cross_entropy_loss(out, y);
-    printf("\nCross Entropy loss: %f", loss);
+    float loss = cross_entropy_loss(prob, y);
+    printf("\nCross Entropy loss: %f\n", loss);
+
+    // not a good thing to do ->
+    Mat dscores = mat_alloc(3, 4);
+    softmax_loss_grad(dscores, prob, y);
+    
+    printf("Softmax loss gradient: \n");
+    mat_print(dscores);
 
     mat_free(X);
     mat_free(W);
     mat_free(b);
     mat_free(scores);
-    mat_free(out);
+    mat_free(prob);
 }
