@@ -108,6 +108,19 @@ void mat_softmax_rows(Mat out, Mat scores) {
     }
 }
 
+// cross entropy. every input i (row) has a true label y[i].
+// y would be a column vector of shape(1, scores.rows);
+// Li = -log(p[i][y[i]]). p[i] is the probability of some feature j of a input i.
+// take it from the output of softmax. note that y[i] is an index here.
+// Total loss is the avg over Li for all N input (all rows).
+float cross_entropy_loss(Mat prob, int *y) {
+    float Lsum = 0.0;
+    for(int i = 0; i < prob.rows; i++) {
+        Lsum += -logf(prob.data[i * prob.cols + y[i]]);
+    }
+    return (Lsum / prob.rows);
+}
+
 int main() {
 
     srand(time(NULL));
@@ -123,7 +136,7 @@ int main() {
 
     // bias for each.
     Mat b = mat_alloc(1, 4);
-    float bval[] = {1, 2, 1, 2};
+    float bval[] = {0, 0, 0, 0};
     memcpy(b.data, bval, sizeof(bval));
 
     // scores.
@@ -131,12 +144,19 @@ int main() {
     mat_mul(scores, X, W);
     mat_add_row(scores, b);
 
+    printf("Scores: X.W + b \n");
     mat_print(scores);
-    printf("\n");
 
+    // softmax probabilities.
     Mat out = mat_alloc(3, 4);
     mat_softmax_rows(out, scores);
+    printf("\nAfter applying softmax: \n");
     mat_print(out);
+
+    // cross entropy loss.
+    int y[] = {1, 0, 3};
+    float loss = cross_entropy_loss(out, y);
+    printf("\nCross Entropy loss: %f", loss);
 
     mat_free(X);
     mat_free(W);
