@@ -3,6 +3,7 @@
 #include<assert.h>
 #include<time.h>
 #include<string.h>
+#include<math.h>
 
 typedef struct {
     int rows, cols;
@@ -81,33 +82,65 @@ void mat_print(Mat a) {
     }
 }
 
+// p_j = exp(s_j) / Σ_k exp(s_k)
+void mat_softmax_rows(Mat out, Mat scores) {
+    assert(out.rows == scores.rows && out.cols == scores.cols);
+    for(int i = 0; i < scores.rows; i++) {
+        float max = scores.data[i * scores.cols];   // not initalized to 0 because a row could all be -ve numbers as well.
+        float sumofexp = 0;
+        // find the maximum among a single row.
+        for(int j = 0; j < scores.cols; j++) {
+            float cls = scores.data[i * scores.cols + j];
+            if(max < cls) {
+                max = cls;
+            }
+        }
+        // compute the running exponential sum of class score - max in that row.
+        for(int j = 0; j < scores.cols; j++) {
+            sumofexp += expf(scores.data[i * scores.cols + j] - max);
+        }
+        // divide each term by its sumofexp to get the softmax output.
+        // the sum of rows in out would be = 1.
+        for(int j = 0; j < scores.cols; j++) {
+            float cls = scores.data[i * scores.cols + j];
+            out.data[i * scores.cols + j] = expf(cls - max) / sumofexp;
+        }
+    }
+}
+
 int main() {
 
     srand(time(NULL));
 
     // the input matrix.
-    Mat X = mat_alloc(2, 3);
-    float aval[] = {1, 2, 4, 2, 2, 5};
+    Mat X = mat_alloc(3, 3);
+    float aval[] = {1, 2, 4, 2, 2, 5, 5, 2, 3};
     memcpy(X.data, aval, sizeof(aval));
 
     // the weight matrix.
-    Mat W = mat_alloc(3, 2);
+    Mat W = mat_alloc(3, 4);
     mat_rand(W, 0.01);
 
     // bias for each.
-    Mat b = mat_alloc(1, 2);
-    float bval[] = {1, 2};
+    Mat b = mat_alloc(1, 4);
+    float bval[] = {1, 2, 1, 2};
     memcpy(b.data, bval, sizeof(bval));
 
     // scores.
-    Mat scores = mat_alloc(2, 2);
+    Mat scores = mat_alloc(3, 4);
     mat_mul(scores, X, W);
     mat_add_row(scores, b);
 
     mat_print(scores);
+    printf("\n");
+
+    Mat out = mat_alloc(3, 4);
+    mat_softmax_rows(out, scores);
+    mat_print(out);
 
     mat_free(X);
     mat_free(W);
     mat_free(b);
     mat_free(scores);
+    mat_free(out);
 }
