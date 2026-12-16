@@ -75,3 +75,26 @@ void mat_print(Mat a) {
     printf("\n");
     }
 }
+
+// mat_transpose: computes the transpose of a give tensor.
+void mat_transpose(Mat out, Mat a) {
+    assert(out.rows == a.cols && out.cols == a.rows);
+
+    for(int i = 0; i < a.rows; i++) {
+        for(int j = 0; j < a.cols; j++) {
+            out.data[i * out.cols + j] = a.data[j * a.cols + i];
+        }
+    }
+}
+
+// mat_sum_rows: computes the sum of all rows and outputs a tensor of shape (1, C).
+void mat_sum_rows(Mat out, Mat a) {
+    assert(out.rows == 1 && out.cols == a.cols);
+    for(int i = 0; i < out.cols; i++) {
+        float sumOverColumn = 0.0;
+        for(int j = 0; j < a.rows; j++) {
+            sumOverColumn += a.data[i + j * a.cols];
+        }
+        out.data[i] = sumOverColumn;
+    }
+}

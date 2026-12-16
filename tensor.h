@@ -12,5 +12,7 @@ void mat_rand(Mat m, float scale);
 void mat_mul(Mat out, Mat a, Mat b);
 void mat_add_row(Mat m, Mat b);
 void mat_print(Mat m);
+void mat_transpose(Mat out, Mat a);
+void mat_sum_rows(Mat out, Mat a);
 
 #endif

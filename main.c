@@ -44,13 +44,26 @@ int main() {
     float loss = cross_entropy_loss(prob, y);
     printf("\nCross Entropy loss: %f\n", loss);
 
+    // Backward Pass.
+    //
     // not a good thing to do ->
     Mat dscores = mat_alloc(3, 4);
     softmax_loss_grad(dscores, prob, y);
-    
+
     printf("Softmax loss gradient: \n");
     mat_print(dscores);
 
+    Mat db = mat_alloc(b.rows, b.cols);
+    Mat dW = mat_alloc(W.rows, W.cols);
+    
+    linear_backward(dW, db, X, dscores);
+    printf("\nLoss Gradient wrt to W: \n");
+    mat_print(dW);
+    printf("\nLoss Gradient wrt to b: \n");
+    mat_print(db);
+
+    mat_free(db);
+    mat_free(dW);
     mat_free(X);
     mat_free(W);
     mat_free(b);
