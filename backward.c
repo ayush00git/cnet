@@ -23,6 +23,7 @@
 //   - every score gets pushed; the true class differs in DIRECTION (up vs down),
 //     not in always having the smallest push.
 void softmax_loss_grad(Mat dscores, Mat prob, int *y) {
+    assert(dscores.rows == prob.rows && dscores.cols == prob.cols);
     memcpy(dscores.data, prob.data, prob.rows * prob.cols * sizeof(float));
 
     for(int i = 0; i < dscores.rows; i++) {

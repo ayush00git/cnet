@@ -80,8 +80,8 @@ void mat_print(Mat a) {
 void mat_transpose(Mat out, Mat a) {
     assert(out.rows == a.cols && out.cols == a.rows);
 
-    for(int i = 0; i < a.rows; i++) {
-        for(int j = 0; j < a.cols; j++) {
+    for(int i = 0; i < out.rows; i++) {
+        for(int j = 0; j < out.cols; j++) {
             out.data[i * out.cols + j] = a.data[j * a.cols + i];
         }
     }

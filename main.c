@@ -7,29 +7,31 @@
 #include "forward.h"
 #include "backward.h"
 #include "train.h"
+#include "spiral.h"
 
+// training a net on a spiral dataset. (cs231n reference).
 int main() {
     srand(time(NULL));
 
     // input tensor.
-    Mat X = mat_alloc(3, 3);
-    float aval[] = {1, 2, 4, 2, 2, 5, 5, 2, 3};
-    memcpy(X.data, aval, sizeof(aval));
-    mat_print(X);
+    Mat X = mat_alloc(300, 2);
 
     // the weight tensor.
-    Mat W = mat_alloc(3, 4);
+    Mat W = mat_alloc(2, 3);
     mat_rand(W, 0.01);
     printf("Weight tensor: \n");
     mat_print(W);
     printf("\n");
 
     // bias for each.
-    Mat b = mat_alloc(1, 4);
-    float bval[] = {1, 2, 1, 3};
+    Mat b = mat_alloc(1, 3);
+    float bval[] = {1, 2, 1};
     memcpy(b.data, bval, sizeof(bval));
 
-    int y[] = {1, 0, 3};
+    int y[300];
+
+    // seed the spiral dataset.
+    generate_spiral_dataset(X, y);
 
     //  Forward Pass.
     Mat scores = mat_alloc(X.rows, W.cols);
@@ -40,10 +42,10 @@ int main() {
     Mat dW = mat_alloc(W.rows, W.cols);
     Mat db = mat_alloc(b.rows, b.cols);
 
-    float lr = 0.1;
+    float lr = 1.0;
 
     // training loop.
-    for(int i = 0; i < 20000; i++) {
+    for(int i = 0; i < 2000; i++) {
         // make a forward pass.
         // compute the scores matrix.
         mat_mul(scores, X, W);
@@ -59,13 +61,11 @@ int main() {
         sgd_update(W, dW, lr);
         sgd_update(b, db, lr);
 
-        printf("pass %d). Cross Entropy loss: %f\n", (i + 1), cross_entropy_loss(probs, y));
+        float acc = evaluate_accuracy(probs, y);
+        if((i % 100) == 0) {
+            printf("pass %d). Cross Entropy loss: %f\tModel's Accuracy: %f\nc", (i + 1), cross_entropy_loss(probs, y), acc);
+        }
     }
-
-    // let's check the probs tensor. it should have high probabilities
-    // on its true class. y = {1, 0, 3};
-    printf("\n");
-    mat_print(probs);
 
     mat_free(X);
     mat_free(scores);
