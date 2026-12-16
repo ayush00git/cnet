@@ -6,6 +6,7 @@
 #include "tensor.h"
 #include "forward.h"
 #include "backward.h"
+#include "test.h"
 
 int main() {
 
@@ -15,10 +16,13 @@ int main() {
     Mat X = mat_alloc(3, 3);
     float aval[] = {1, 2, 4, 2, 2, 5, 5, 2, 3};
     memcpy(X.data, aval, sizeof(aval));
+    mat_print(X);
 
     // the weight matrix.
     Mat W = mat_alloc(3, 4);
     mat_rand(W, 0.01);
+    printf("W matrix: \n");
+    mat_print(W);
 
     // bias for each.
     Mat b = mat_alloc(1, 4);
@@ -61,6 +65,10 @@ int main() {
     mat_print(dW);
     printf("\nLoss Gradient wrt to b: \n");
     mat_print(db);
+
+    float h = 0.001;
+    float num_grad = test_weight_grad(X, W, b, y, h);
+    printf("\nNumerical Gradient: %f", num_grad);
 
     mat_free(db);
     mat_free(dW);

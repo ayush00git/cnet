@@ -40,3 +40,27 @@ float cross_entropy_loss(Mat prob, int *y) {
     }
     return (Lsum / prob.rows);
 }
+
+// forward_loss: computes the cross entropy loss in a forward pass in one go.
+float forward_loss(Mat X, Mat W, Mat b, int *y) {
+    assert(X.cols == W.rows);
+    assert(b.rows == 1);
+
+    Mat scores = mat_alloc(X.rows, W.cols);
+    // forward pass.
+    // 1. computing the scores tensor.
+    mat_mul(scores, X, W);
+    mat_add_row(scores, b);
+
+    // 2. softmax.
+    Mat probs = mat_alloc(scores.rows, scores.cols);
+    softmax(probs, scores);
+    
+    // 3. cross entropy loss.
+    float loss = cross_entropy_loss(probs, y);
+
+    mat_free(scores);
+    mat_free(probs);
+
+    return loss;
+}
