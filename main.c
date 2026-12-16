@@ -63,7 +63,7 @@ int main() {
 
         float acc = evaluate_accuracy(probs, y);
         if((i % 100) == 0) {
-            printf("pass %d). Cross Entropy loss: %f\tModel's Accuracy: %f\nc", (i + 1), cross_entropy_loss(probs, y), acc);
+            printf("pass %d). Cross Entropy loss: %f\tModel's Accuracy: %f\n", (i + 1), cross_entropy_loss(probs, y), acc);
         }
     }
 

@@ -64,3 +64,10 @@ float forward_loss(Mat X, Mat W, Mat b, int *y) {
 
     return loss;
 }
+
+void relu(Mat out, Mat in) {
+    assert(out.rows == in.rows && out.cols == in.cols);
+    for(int i = 0; i < in.rows * in.cols; i++) {
+        out.data[i] = (in.data[i] > 0) ? in.data[i] : 0;
+    }
+}
