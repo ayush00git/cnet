@@ -66,9 +66,11 @@ int main() {
     printf("\nLoss Gradient wrt to b: \n");
     mat_print(db);
 
+    Mat num_grad = mat_alloc(W.rows, W.cols);
     float h = 0.001;
-    float num_grad = test_weight_grad(X, W, b, y, h);
-    printf("\nNumerical Gradient: %f", num_grad);
+    test_weight_grad(num_grad, X, W, b, y, h);
+    printf("\nNumerical Gradient: \n");
+    mat_print(num_grad);
 
     mat_free(db);
     mat_free(dW);
