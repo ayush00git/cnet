@@ -8,6 +8,7 @@
 #include "backward.h"
 #include "train.h"
 #include "spiral.h"
+#include "test.h"
 
 // training a net on a spiral dataset. (cs231n reference).
 // going on for a hidden layer.
@@ -93,6 +94,12 @@ int main() {
             printf("pass %d). Cross Entropy loss: %f\tModel's Accuracy: %f\n", (i + 1), loss, acc);
         }
     }
+
+    // checking model's prediction on output it never saw.
+    float test_accuracy = test_pretrained_model(W1, b1, W2, b2);
+    printf("\nTest Accuracy: %f", test_accuracy);
+    
+
     mat_free(pre);
     mat_free(h);
     mat_free(W2);
