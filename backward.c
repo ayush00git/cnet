@@ -59,16 +59,49 @@ void softmax_loss_grad(Mat dscores, Mat prob, int *y) {
 //   gets summed in the backward pass.
 //
 // A gradient always has the same shape as the thing it is the gradient of.
-void linear_backward(Mat dW, Mat db, Mat X, Mat dscores) {
+//
+// dW = inᵀ · dout
+// db = sum_rows(dout)
+// din = dout · Wᵀ.
+void linear_backward(Mat dW, Mat db, Mat din, Mat W, Mat dout, Mat in) {
     assert(db.rows == 1);
+    assert(W.rows == dW.rows && W.cols == dW.cols);
+    assert(in.rows == din.rows && in.cols == din.cols);
 
-    Mat Xt = mat_alloc(X.cols, X.rows);
-    mat_transpose(Xt, X);
+    Mat INt = mat_alloc(in.cols, in.rows);  // IN Transpose
+    mat_transpose(INt, in);
 
     // computing gradient loss wrt to W.
-    mat_mul(dW, Xt, dscores);   // dW = Xt . dscore;
+    mat_mul(dW, INt, dout);   // dW = input_tensor transpose . dout;
     
     // computing gradient loss wrt to b.
-    mat_sum_rows(db, dscores);
-    mat_free(Xt);
+    mat_sum_rows(db, dout);
+
+    Mat Wt = mat_alloc(W.cols, W.rows);
+    mat_transpose(Wt, W);
+    mat_mul(din, dout, Wt);
+
+    mat_free(INt);
+    mat_free(Wt);
 }
+
+// backward_relu: ReLU in backward pass, it recieves dout and has to work
+// out din. din - how loss reacts to the inputs, and dout - how loss reacts
+// to the outputs of relu.
+//
+// if(in.data[i] == 0) din.data[i] = 0;      // nudging the input blocks nothing, so gradient is blocked.
+// else {
+//   din.data[i] = dout.data[i];     // nudging the input by some amount changes the output by the same, so gradient passes through.
+// }
+void backward_relu(Mat din, Mat dout, Mat in) {
+    assert(din.rows == in.rows && din.cols == in.cols);
+    assert(din.rows == dout.rows && din.cols == dout.cols);
+    assert(dout.rows == in.rows && dout.cols == in.cols);
+
+    for(int i = 0; i < dout.rows * dout.cols; i++) {
+        din.data[i] = (in.data[i] > 0) ? dout.data[i] : 0;
+    }
+}
+
+// dh: how the loss reacts to the hidden layer's outputs.
+
