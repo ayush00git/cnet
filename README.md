@@ -79,3 +79,10 @@ pass 1901). Cross Entropy loss: 0.052052	Model's Accuracy: 99.000000
 Test Accuracy: 98.000000
 ```
 Accuracy just doubled, now let's move to a real world dataset.
+
+## 4. MNIST
+implementation along with following the principles of - [CS-231n](https://cs231n.github.io/neural-networks-3/)
+
+### 1. Sanity checks.
+- check the inital loss before training on the whole dataset. check - [fbeb8bd](https://github.com/ayush00git/cnet/commit/fbeb8bd50bb78a5b658934a72d1e5f3911cb7c75)
+- checking loss patterns with L2 regularization strength constant. check - [8596842](https://github.com/ayush00git/cnet/commit/859684225a5570734d1c373c4e3b5c1ae3ba22dc)
