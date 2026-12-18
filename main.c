@@ -6,6 +6,7 @@
 #include "tensor.h"
 #include "mnist.h"
 #include "forward.h"
+#include "l2_reg.h"
 
 int main() {
     srand(time(NULL));
@@ -46,8 +47,13 @@ int main() {
 
     // 10 output classes, so a uniform prob of 0.1 would be given to each class
     // by softmax classifer, hence loss = -ln(0.1) = 2.302.
-    float loss = cross_entropy_loss(probs, y);
-    printf("Cross Entropy loss: %f", loss);
+    float data_loss = cross_entropy_loss(probs, y);
+    printf("Cross Entropy loss: %f\n", data_loss);
+
+    int reg = 0;
+    printf("Regularizaton strength: %d", reg);
+    float total_loss = data_loss + (0.5) * reg * (l2_loss(W1) + l2_loss(W2));
+    printf("\nTotal loss: %f", total_loss);
 
     mat_free(pre);
     mat_free(W1);
