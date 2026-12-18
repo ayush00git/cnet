@@ -11,7 +11,7 @@ Mat mat_alloc(int rows, int cols) {
     m.cols = cols;
 
     // allocate a contigous block on the heap.
-    m.data = malloc(rows * cols * sizeof(float));
+    m.data = malloc(rows * cols * sizeof(real));
 
     if(m.data == NULL) {
         m.rows = 0;
@@ -27,10 +27,10 @@ void mat_free(Mat m) {
 
 // values should fall in [-scale, +scale] range.
 // for weight initialization.
-void mat_rand(Mat m, float scale) {
+void mat_rand(Mat m, real scale) {
     for(int i = 0; i < m.rows; i++) {
         for(int j = 0; j < m.cols; j++) {
-            float randf = (float)rand() / (float)RAND_MAX;
+            real randf = (real)rand() / (real)RAND_MAX;
             m.data[i * m.cols + j] = scale * (randf * 2 - 1);
         }
     }
@@ -45,7 +45,7 @@ void mat_mul(Mat out, Mat a, Mat b) {
 
     for(int i = 0; i < a.rows; i++) {
         for(int j = 0; j < b.cols; j++) {
-            float sum = 0;
+            real sum = 0;
             for(int k = 0; k < a.cols; k++) {
                 sum += a.data[i * a.cols + k] * b.data[k * b.cols + j];
             }
@@ -91,7 +91,7 @@ void mat_transpose(Mat out, Mat a) {
 void mat_sum_rows(Mat out, Mat a) {
     assert(out.rows == 1 && out.cols == a.cols);
     for(int i = 0; i < out.cols; i++) {
-        float sumOverColumn = 0.0;
+        real sumOverColumn = 0.0;
         for(int j = 0; j < a.rows; j++) {
             sumOverColumn += a.data[i + j * a.cols];
         }

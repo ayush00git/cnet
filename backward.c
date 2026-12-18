@@ -24,10 +24,10 @@
 //     not in always having the smallest push.
 void softmax_loss_grad(Mat dscores, Mat prob, int *y) {
     assert(dscores.rows == prob.rows && dscores.cols == prob.cols);
-    memcpy(dscores.data, prob.data, prob.rows * prob.cols * sizeof(float));
+    memcpy(dscores.data, prob.data, prob.rows * prob.cols * sizeof(real));
 
     for(int i = 0; i < dscores.rows; i++) {
-        float *truecls = &dscores.data[i * dscores.cols + y[i]];
+        real *truecls = &dscores.data[i * dscores.cols + y[i]];
         *truecls -= 1;
     }
 

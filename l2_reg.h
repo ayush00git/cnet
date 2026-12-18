@@ -3,7 +3,7 @@
 
 #include "tensor.h"
 
-float l2_loss(Mat W);
-void l2_grad(Mat dW, Mat W, float reg);
+real l2_loss(Mat W);
+void l2_grad(Mat dW, Mat W, real reg);
 
 #endif

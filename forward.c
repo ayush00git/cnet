@@ -6,24 +6,24 @@
 void softmax(Mat out, Mat scores) {
     assert(out.rows == scores.rows && out.cols == scores.cols);
     for(int i = 0; i < scores.rows; i++) {
-        float max = scores.data[i * scores.cols];   // not initalized to 0 because a row could all be -ve numbers as well.
-        float sumofexp = 0;
+        real max = scores.data[i * scores.cols];   // not initalized to 0 because a row could all be -ve numbers as well.
+        real sumofexp = 0;
         // find the maximum among a single row.
         for(int j = 0; j < scores.cols; j++) {
-            float cls = scores.data[i * scores.cols + j];
+            real cls = scores.data[i * scores.cols + j];
             if(max < cls) {
                 max = cls;
             }
         }
         // compute the running exponential sum of class score - max in that row.
         for(int j = 0; j < scores.cols; j++) {
-            sumofexp += expf(scores.data[i * scores.cols + j] - max);
+            sumofexp += exp(scores.data[i * scores.cols + j] - max);
         }
         // divide each term by its sumofexp to get the softmax output.
         // the sum of rows in out would be = 1.
         for(int j = 0; j < scores.cols; j++) {
-            float cls = scores.data[i * scores.cols + j];
-            out.data[i * scores.cols + j] = expf(cls - max) / sumofexp;
+            real cls = scores.data[i * scores.cols + j];
+            out.data[i * scores.cols + j] = exp(cls - max) / sumofexp;
         }
     }
 }
@@ -33,16 +33,16 @@ void softmax(Mat out, Mat scores) {
 // Li = -log(p[i][y[i]]). p[i] is the probability of some feature j of a input i.
 // take it from the output of softmax. note that y[i] is an index here.
 // Total loss is the avg over Li for all N input (all rows).
-float cross_entropy_loss(Mat prob, int *y) {
-    float Lsum = 0.0;
+real cross_entropy_loss(Mat prob, int *y) {
+    real Lsum = 0.0;
     for(int i = 0; i < prob.rows; i++) {
-        Lsum += -logf(prob.data[i * prob.cols + y[i]]);
+        Lsum += -log(prob.data[i * prob.cols + y[i]]);
     }
     return (Lsum / prob.rows);
 }
 
 // forward_loss: computes the cross entropy loss in a forward pass in one go.
-float forward_loss(Mat X, Mat W, Mat b, int *y) {
+real forward_loss(Mat X, Mat W, Mat b, int *y) {
     assert(X.cols == W.rows);
     assert(b.rows == 1);
 
@@ -57,7 +57,7 @@ float forward_loss(Mat X, Mat W, Mat b, int *y) {
     softmax(probs, scores);
     
     // 3. cross entropy loss.
-    float loss = cross_entropy_loss(probs, y);
+    real loss = cross_entropy_loss(probs, y);
 
     mat_free(scores);
     mat_free(probs);

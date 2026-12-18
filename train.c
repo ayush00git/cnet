@@ -3,7 +3,7 @@
 #include "tensor.h"
 
 // sgd_update: does gradient descent updates for every parameter (weight or bias).
-void sgd_update(Mat params, Mat grad, float lr) {
+void sgd_update(Mat params, Mat grad, real lr) {
     assert(params.rows == grad.rows && params.cols == grad.cols);
 
     for(int i = 0; i < params.rows * params.cols; i++) {
@@ -13,7 +13,7 @@ void sgd_update(Mat params, Mat grad, float lr) {
 
 // evaluate_accuracy: tests the models training accuracy;
 // later test_accuracy as well. remove the hardcoded values later.
-float evaluate_accuracy(Mat probs, int *y) {
+real evaluate_accuracy(Mat probs, int *y) {
     // from each row the higher one's prob get compares to y.
     int correct = 0;
 

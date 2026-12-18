@@ -14,9 +14,9 @@ void generate_spiral_dataset(Mat X, int *y) {
 
     for (int j = 0; j < K; j++) {
         for (int i = 0; i < N; i++) {
-            float r = (float)i / (N - 1);                                   // radius 0 -> 1
-            float noise = 0.2f * (((float)rand() / RAND_MAX) * 2 - 1);     // uniform in [-0.2, 0.2]
-            float t = j * 4 + ((float)i / (N - 1)) * 4 + noise;            // angle
+            real r = (real)i / (N - 1);                                   // radius 0 -> 1
+            real noise = 0.2f * (((real)rand() / RAND_MAX) * 2 - 1);     // uniform in [-0.2, 0.2]
+            real t = j * 4 + ((real)i / (N - 1)) * 4 + noise;            // angle
 
             int row = j * N + i;
             X.data[row * X.cols + 0] = r * sinf(t);

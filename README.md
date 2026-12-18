@@ -86,3 +86,4 @@ implementation along with following the principles of - [CS-231n](https://cs231n
 ### 1. Sanity checks.
 - check the inital loss before training on the whole dataset. check - [fbeb8bd](https://github.com/ayush00git/cnet/commit/fbeb8bd50bb78a5b658934a72d1e5f3911cb7c75)
 - checking loss patterns with L2 regularization strength constant. check - [8596842](https://github.com/ayush00git/cnet/commit/859684225a5570734d1c373c4e3b5c1ae3ba22dc)
+- overfit a tiy subset. on a tiny subset of MNIST let's say 20 images, the net should overfit it with loss decaying to 0 and training accurac reaching to 100%. check - [4f9b438](https://github.com/ayush00git/cnet/commit/4f9b438fba47798ef2c5d8fd04d1f0dbfefc2aef)

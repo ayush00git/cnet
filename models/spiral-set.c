@@ -24,7 +24,7 @@ int main() {
 
     // bias.
     Mat b1 = mat_alloc(1, 100);
-    float b1val[100] = {0};
+    real b1val[100] = {0};
     memcpy(b1.data, b1val, sizeof(b1val));
 
     int y[300];
@@ -41,7 +41,7 @@ int main() {
     mat_rand(W2, 0.01);
 
     Mat b2 = mat_alloc(1, 3);
-    float b2val[3] = {0};
+    real b2val[3] = {0};
     memcpy(b2.data, b2val, sizeof(b2val));
 
     Mat scores = mat_alloc(h.rows, W2.cols);
@@ -57,7 +57,7 @@ int main() {
     Mat dpre = mat_alloc(h.rows, h.cols);
     Mat dX = mat_alloc(X.rows, X.cols);
 
-    float lr = 1.0;
+    real lr = 1.0;
 
     // training loop.
     for(int i = 0; i < 2000; i++) {
@@ -75,7 +75,7 @@ int main() {
 
         // apploy softmax to the scores to get the probs tensor.
         softmax(probs, scores);
-        float loss = cross_entropy_loss(probs, y);
+        real loss = cross_entropy_loss(probs, y);
         
         // make a backward pass.
         softmax_loss_grad(dscores, probs, y);
@@ -89,14 +89,14 @@ int main() {
         sgd_update(W1, dW1, lr);
         sgd_update(b1, db1, lr);
 
-        float acc = evaluate_accuracy(probs, y);
+        real acc = evaluate_accuracy(probs, y);
         if((i % 100) == 0) {
             printf("pass %d). Cross Entropy loss: %f\tModel's Accuracy: %f\n", (i + 1), loss, acc);
         }
     }
 
     // checking model's prediction on output it never saw.
-    float test_accuracy = test_pretrained_model(W1, b1, W2, b2);
+    real test_accuracy = test_pretrained_model(W1, b1, W2, b2);
     printf("\nTest Accuracy: %f", test_accuracy);
     
 

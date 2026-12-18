@@ -25,7 +25,7 @@ int main() {
     Mat W1 = mat_alloc(784, 10);    // Shape(784x10)
     mat_rand(W1, 0.01);
     Mat b1 = mat_alloc(1, 10);
-    float b1val[10] = {0};
+    real b1val[10] = {0};
     memcpy(b1.data, b1val, sizeof(b1val));
 
     Mat pre = mat_alloc(X.rows, W1.cols);   // Shape(20, 10)
@@ -49,7 +49,7 @@ int main() {
     Mat dX = mat_alloc(X.rows, X.cols);
 
     int reg = 0;
-    float lr = 0.5;
+    real lr = 0.5;
 
     // the whole training loop with L2 regularization ran on a
     // small set of training images.
@@ -81,7 +81,7 @@ int main() {
         sgd_update(b1, db1, lr);
 
         if((i % 50) == 0) {
-            float loss = cross_entropy_loss(probs, y) + (0.5) * reg * (l2_loss(W1) + l2_loss(W2));
+            real loss = cross_entropy_loss(probs, y) + (0.5) * reg * (l2_loss(W1) + l2_loss(W2));
             printf("pass %d). Total loss: %f\tTrain Accuracy: %f\n", i, loss, evaluate_accuracy(probs, y));
         }
     }
