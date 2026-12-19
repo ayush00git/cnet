@@ -28,16 +28,16 @@ Weight tensor:
 0.004450	-0.004351	-0.006371	
 0.003119	-0.007354	-0.003278	
 
-pass 1). Cross Entropy loss: 1.218569	Model's Accuracy: 33.333332
-pass 101). Cross Entropy loss: 0.741795	Model's Accuracy: 51.666668
-pass 201). Cross Entropy loss: 0.736938	Model's Accuracy: 52.333332
-pass 301). Cross Entropy loss: 0.736538	Model's Accuracy: 52.333332
-pass 401). Cross Entropy loss: 0.736496	Model's Accuracy: 52.333332
-pass 501). Cross Entropy loss: 0.736491	Model's Accuracy: 52.333332
-pass 601). Cross Entropy loss: 0.736491	Model's Accuracy: 52.666668
-pass 701). Cross Entropy loss: 0.736491	Model's Accuracy: 52.666668
-pass 801). Cross Entropy loss: 0.736491	Model's Accuracy: 52.666668
-pass 901). Cross Entropy loss: 0.736490	Model's Accuracy: 52.666668
+pass 1). Cross Entropy loss: 1.218569	    Model's Accuracy: 33.333332
+pass 101). Cross Entropy loss: 0.741795	    Model's Accuracy: 51.666668
+pass 201). Cross Entropy loss: 0.736938	    Model's Accuracy: 52.333332
+pass 301). Cross Entropy loss: 0.736538	    Model's Accuracy: 52.333332
+pass 401). Cross Entropy loss: 0.736496	    Model's Accuracy: 52.333332
+pass 501). Cross Entropy loss: 0.736491	    Model's Accuracy: 52.333332
+pass 601). Cross Entropy loss: 0.736491	    Model's Accuracy: 52.666668
+pass 701). Cross Entropy loss: 0.736491	    Model's Accuracy: 52.666668
+pass 801). Cross Entropy loss: 0.736491	    Model's Accuracy: 52.666668
+pass 901). Cross Entropy loss: 0.736490	    Model's Accuracy: 52.666668
 pass 1001). Cross Entropy loss: 0.736490	Model's Accuracy: 52.666668
 pass 1101). Cross Entropy loss: 0.736490	Model's Accuracy: 52.666668
 pass 1201). Cross Entropy loss: 0.736490	Model's Accuracy: 52.666668
@@ -55,16 +55,16 @@ Backward pas - just come up all the way in reverse.
 ```bash
 ~/Documents/deeplearning/cnet main *
 ❯ gcc main.c tensor.c train.c forward.c backward.c test.c spiral.c -o a -lm && ./a
-pass 1). Cross Entropy loss: 1.098646	Model's Accuracy: 34.666668
-pass 101). Cross Entropy loss: 0.665227	Model's Accuracy: 58.666668
-pass 201). Cross Entropy loss: 0.668244	Model's Accuracy: 69.333336
-pass 301). Cross Entropy loss: 0.526272	Model's Accuracy: 77.000000
-pass 401). Cross Entropy loss: 0.286048	Model's Accuracy: 90.000000
-pass 501). Cross Entropy loss: 0.227369	Model's Accuracy: 92.333336
-pass 601). Cross Entropy loss: 0.184567	Model's Accuracy: 92.000000
-pass 701). Cross Entropy loss: 0.211376	Model's Accuracy: 91.000000
-pass 801). Cross Entropy loss: 0.137541	Model's Accuracy: 92.333336
-pass 901). Cross Entropy loss: 0.127356	Model's Accuracy: 94.333336
+pass 1). Cross Entropy loss: 1.098646	    Model's Accuracy: 34.666668
+pass 101). Cross Entropy loss: 0.665227	    Model's Accuracy: 58.666668
+pass 201). Cross Entropy loss: 0.668244	    Model's Accuracy: 69.333336
+pass 301). Cross Entropy loss: 0.526272	    Model's Accuracy: 77.000000
+pass 401). Cross Entropy loss: 0.286048	    Model's Accuracy: 90.000000
+pass 501). Cross Entropy loss: 0.227369	    Model's Accuracy: 92.333336
+pass 601). Cross Entropy loss: 0.184567	    Model's Accuracy: 92.000000
+pass 701). Cross Entropy loss: 0.211376	    Model's Accuracy: 91.000000
+pass 801). Cross Entropy loss: 0.137541	    Model's Accuracy: 92.333336
+pass 901). Cross Entropy loss: 0.127356	    Model's Accuracy: 94.333336
 pass 1001). Cross Entropy loss: 0.112057	Model's Accuracy: 95.333336
 pass 1101). Cross Entropy loss: 0.100054	Model's Accuracy: 95.666664
 pass 1201). Cross Entropy loss: 0.091026	Model's Accuracy: 96.666664
@@ -90,3 +90,55 @@ implementation along with following the principles of - [CS-231n](https://cs231n
 
 ### 2. grad check done properly.
 - verify gradients values. checkout - [ef9f8b7](https://github.com/ayush00git/cnet/commit/ef9f8b70ff7abcc60c7241659948e280becdaf50)
+with reg = 0
+```bash
+~/Documents/deeplearning/cnet main *+
+❯ ./a
+W1[3107]  ana=9.575734e-06  num=9.575740e-06  rel=6.862625e-07
+W1[3867]  ana=-5.028956e-03  num=-5.028956e-03  rel=1.453029e-09
+W1[3924]  ana=-6.360188e-06  num=-6.360179e-06  rel=1.438269e-06
+W1[2944]  ana=1.247686e-03  num=1.247686e-03  rel=9.175793e-09
+W1[809]  ana=8.394724e-06  num=8.394729e-06  rel=6.337703e-07
+b1[2]  ana=-5.946212e-02  num=-5.946212e-02  rel=3.700915e-11
+b1[0]  ana=-2.286747e-02  num=-2.286747e-02  rel=2.478050e-10
+b1[7]  ana=-4.155511e-02  num=-4.155511e-02  rel=3.872462e-11
+b1[7]  ana=-4.155511e-02  num=-4.155511e-02  rel=3.872462e-11
+b1[9]  ana=0.000000e+00  num=0.000000e+00  rel=0.000000e+00
+W2[38]  ana=2.180200e-06  num=2.180189e-06  rel=4.653209e-06
+W2[85]  ana=-3.349351e-06  num=-3.349343e-06  rel=2.521216e-06
+W2[79]  ana=-1.516070e-03  num=-1.516070e-03  rel=5.566794e-09
+W2[76]  ana=-1.525193e-03  num=-1.525193e-03  rel=5.290066e-09
+W2[89]  ana=5.271399e-06  num=5.271406e-06  rel=1.220621e-06
+b2[6]  ana=2.169419e-02  num=2.169419e-02  rel=4.712100e-10
+b2[4]  ana=-1.285391e-01  num=-1.285391e-01  rel=1.430176e-11
+b2[4]  ana=-1.285391e-01  num=-1.285391e-01  rel=1.430176e-11
+b2[0]  ana=1.192401e-01  num=1.192401e-01  rel=1.359150e-10
+b2[0]  ana=1.192401e-01  num=1.192401e-01  rel=1.359150e-10
+```
+with reg = 1
+```bash
+
+~/Documents/deeplearning/cnet main *+
+❯ git add *.c *.h && ./a
+W1[6345]  ana=-1.221865e-02  num=-1.221865e-02  rel=9.502855e-10
+W1[3048]  ana=9.314693e-06  num=9.314682e-06  rel=1.105028e-06
+W1[2518]  ana=3.298053e-06  num=3.298051e-06  rel=7.968294e-07
+W1[1991]  ana=3.129269e-06  num=3.129275e-06  rel=1.802415e-06
+W1[6444]  ana=3.102037e-06  num=3.102041e-06  rel=1.153384e-06
+b1[6]  ana=0.000000e+00  num=0.000000e+00  rel=0.000000e+00
+b1[2]  ana=0.000000e+00  num=0.000000e+00  rel=0.000000e+00
+b1[1]  ana=0.000000e+00  num=0.000000e+00  rel=0.000000e+00
+b1[2]  ana=0.000000e+00  num=0.000000e+00  rel=0.000000e+00
+b1[1]  ana=0.000000e+00  num=0.000000e+00  rel=0.000000e+00
+W2[9]  ana=-5.924267e-03  num=-5.924267e-03  rel=5.815113e-10
+W2[81]  ana=-5.775213e-03  num=-5.775213e-03  rel=2.307300e-09
+W2[31]  ana=-2.046741e-02  num=-2.046741e-02  rel=1.942710e-10
+W2[2]  ana=-5.910865e-03  num=-5.910865e-03  rel=1.104763e-09
+W2[82]  ana=-5.767401e-03  num=-5.767401e-03  rel=1.322354e-09
+b2[2]  ana=5.066839e-02  num=5.066839e-02  rel=2.034635e-10
+b2[2]  ana=5.066839e-02  num=5.066839e-02  rel=2.034635e-10
+b2[8]  ana=5.066613e-02  num=5.066613e-02  rel=1.886334e-10
+b2[1]  ana=5.067741e-02  num=5.067741e-02  rel=1.416267e-10
+b2[8]  ana=5.066613e-02  num=5.066613e-02  rel=1.886334e-10
+```
+well below the recommended range of 1e-4.
