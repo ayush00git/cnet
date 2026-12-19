@@ -84,6 +84,9 @@ Accuracy just doubled, now let's move to a real world dataset.
 implementation along with following the principles of - [CS-231n](https://cs231n.github.io/neural-networks-3/)
 
 ### 1. Sanity checks.
-- check the inital loss before training on the whole dataset. check - [fbeb8bd](https://github.com/ayush00git/cnet/commit/fbeb8bd50bb78a5b658934a72d1e5f3911cb7c75)
-- checking loss patterns with L2 regularization strength constant. check - [8596842](https://github.com/ayush00git/cnet/commit/859684225a5570734d1c373c4e3b5c1ae3ba22dc)
-- overfit a tiy subset. on a tiny subset of MNIST let's say 20 images, the net should overfit it with loss decaying to 0 and training accurac reaching to 100%. check - [4f9b438](https://github.com/ayush00git/cnet/commit/4f9b438fba47798ef2c5d8fd04d1f0dbfefc2aef)
+- check the inital loss before training on the whole dataset. checkout - [fbeb8bd](https://github.com/ayush00git/cnet/commit/fbeb8bd50bb78a5b658934a72d1e5f3911cb7c75)
+- checking loss patterns with L2 regularization strength constant. checkout - [8596842](https://github.com/ayush00git/cnet/commit/859684225a5570734d1c373c4e3b5c1ae3ba22dc)
+- overfit a tiy subset. on a tiny subset of MNIST let's say 20 images, the net should overfit it with loss decaying to 0 and training accurac reaching to 100%. checkout - [4f9b438](https://github.com/ayush00git/cnet/commit/4f9b438fba47798ef2c5d8fd04d1f0dbfefc2aef)
+
+### 2. grad check done properly.
+- verify gradients values. checkout - [ef9f8b7](https://github.com/ayush00git/cnet/commit/ef9f8b70ff7abcc60c7241659948e280becdaf50)
