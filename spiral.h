@@ -1,4 +1,4 @@
-#ifndef SPRIAL_H
+#ifndef SPIRAL_H
 #define SPIRAL_H
 
 #include "tensor.h"
