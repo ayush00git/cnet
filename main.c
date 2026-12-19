@@ -9,6 +9,7 @@
 #include "backward.h"
 #include "l2_reg.h"
 #include "train.h"
+#include "test.h"
 
 int main() {
     srand(time(NULL));
@@ -17,7 +18,7 @@ int main() {
     int n = 1000;
     int *y_all = load_mnist_labels("mnist_loader/data/MNIST/raw/train-labels-idx1-ubyte", &n);
 
-    Mat X = { 20, 784, all.data };    // tensor X is of shape(20x784).
+    Mat X = { 3, 784, all.data };    // tensor X is of shape(20x784).
     int *y = y_all;     // 20 true labels.
 
     // 2 layer-net.
@@ -48,12 +49,12 @@ int main() {
     Mat db1 = mat_alloc(b1.rows, b1.cols);
     Mat dX = mat_alloc(X.rows, X.cols);
 
-    int reg = 0;
+    int reg = 1;
     real lr = 0.5;
 
     // the whole training loop with L2 regularization ran on a
     // small set of training images.
-    for(int i = 1; i <= 500; i++) {
+    for(int i = 1; i <= 10; i++) {
         // forward pass.
         mat_mul(pre, X, W1);
         mat_add_row(pre, b1);
@@ -86,6 +87,12 @@ int main() {
         }
     }
 
+    forward_backward(dW1, db1, dW2, db2, X, y, W1, b1, W2, b2, reg);
+
+    test_grad_check(W1, dW1, "W1", X, y, W1, b1, W2, b2, reg);
+    test_grad_check(b1, db1, "b1", X, y, W1, b1, W2, b2, reg);
+    test_grad_check(W2, dW2, "W2", X, y, W1, b1, W2, b2, reg);
+    test_grad_check(b2, db2, "b2", X, y, W1, b1, W2, b2, reg);
 
     mat_free(pre);
     mat_free(W1);
