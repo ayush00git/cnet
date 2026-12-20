@@ -1,4 +1,6 @@
 #include<assert.h>
+#include<stdlib.h>
+#include<string.h>
 
 #include "tensor.h"
 #include "forward.h"
@@ -33,7 +35,7 @@ real evaluate_accuracy(Mat probs, int *y) {
 // forward_backward: takes a input through the forward and backward passes,
 // also through the l2_grad but never through the update step, means the paramters
 // are never updated.
-void forward_backward(Mat dW1, Mat db1, Mat dW2, Mat db2, Mat X, int *y, Mat W1, Mat b1, Mat W2, Mat b2, real reg) {
+float forward_backward(Mat dW1, Mat db1, Mat dW2, Mat db2, Mat X, int *y, Mat W1, Mat b1, Mat W2, Mat b2, real reg) {
     // forward pass.
     Mat pre = mat_alloc(X.rows, W1.cols);
     Mat h = mat_alloc(pre.rows, pre.cols);
@@ -65,6 +67,9 @@ void forward_backward(Mat dW1, Mat db1, Mat dW2, Mat db2, Mat X, int *y, Mat W1,
     l2_grad(dW1, W1, reg);
     l2_grad(dW2, W2, reg);
 
+    // total loss.
+    real loss = cross_entropy_loss(probs, y) + (0.5) * (reg) * (l2_loss(W1) + l2_loss(W2));
+
     mat_free(dscores);
     mat_free(pre);
     mat_free(h);
@@ -73,4 +78,28 @@ void forward_backward(Mat dW1, Mat db1, Mat dW2, Mat db2, Mat X, int *y, Mat W1,
     mat_free(dh);
     mat_free(dpre);
     mat_free(dX);
+
+    return loss;
+}
+
+// shuffle: Fisher-Yates algo: shuffles images in a mini-batch
+// before sending the mini batch to a buffer.
+void shuffle(int *idx, int n) {
+    for(int i = (n - 1); i >= 1; i--) {
+        int j = rand() % (i + 1);   // 0 to i;
+        // swap(idx[i], idx[j]);
+        int t = idx[i];
+        idx[i] = idx[j];
+        idx[j] = t;
+    }
+}
+
+// get_batch: returns a mini-batch from the randomly shuffled set
+// of training set.
+void get_batch(Mat Xb, int *yb, Mat X, int *y, int *idx, int start) {
+    for(int i = 0; i < Xb.rows; i++) {
+        int src = idx[start + i];
+        memcpy(&Xb.data[i * Xb.cols], &X.data[src * X.cols], X.cols * sizeof(real));
+        yb[i] = y[src];
+    }
 }

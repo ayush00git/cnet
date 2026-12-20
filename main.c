@@ -49,51 +49,40 @@ int main() {
     Mat db1 = mat_alloc(b1.rows, b1.cols);
     Mat dX = mat_alloc(X.rows, X.cols);
 
-    int reg = 1;
-    real lr = 0.5;
+    real reg = 1e-4;
+    real lr = 0.1;
+
+    // all.rows is 60000 images, but 10k images are kept for
+    // a validation pass.
+    int idx[50000];
+    for(int i = 0; i < 50000; i++) {
+        idx[i] = i;
+    }
+
+    // allocating for batches.
+    Mat Xb = mat_alloc(100, X.cols);
+    int yb[100];
 
     // the whole training loop with L2 regularization ran on a
-    // small set of training images.
-    for(int i = 1; i <= 10; i++) {
-        // forward pass.
-        mat_mul(pre, X, W1);
-        mat_add_row(pre, b1);
+    // 50k set of training images. 100 batch, therefore a single batch would have 500 images.
+    for(int epoch = 1; epoch <= 4; epoch++) {
+        shuffle(idx, 50000);
+        for(int it = 0; it < 500; it++) {
+            get_batch(Xb, yb, X, y, idx, it * 100);
+            real loss = forward_backward(dW1, db1, dW2, db2, Xb, yb, W1, b1, W2, b2, reg);
 
-        relu(h, pre);
-        
-        mat_mul(scores, h, W2);
-        mat_add_row(scores, b2);
+            sgd_update(W1, dW1, lr);
+            sgd_update(W2, dW2, lr);
+            sgd_update(b1, db1, lr);
+            sgd_update(b2, db2, lr);
 
-        softmax(probs, scores);
-
-        // backward pass.
-        softmax_loss_grad(dscores, probs, y);
-        linear_backward(dW2, db2, dh, W2, dscores, h);
-        backward_relu(dpre, dh, pre);
-        linear_backward(dW1, db1, dX, W1, dpre, X);
-
-        l2_grad(dW2, W2, reg);
-        l2_grad(dW1, W1, reg);
-
-        // gradient update.
-        sgd_update(W2, dW2, lr);
-        sgd_update(b2, db2, lr);
-        sgd_update(W1, dW1, lr);
-        sgd_update(b1, db1, lr);
-
-        if((i % 50) == 0) {
-            real loss = cross_entropy_loss(probs, y) + (0.5) * reg * (l2_loss(W1) + l2_loss(W2));
-            printf("pass %d). Total loss: %f\tTrain Accuracy: %f\n", i, loss, evaluate_accuracy(probs, y));
+            if((it % 100) == 0) {
+                printf("Epoch %d.\tLoss: %f\n", epoch, loss);
+            }
         }
     }
 
-    forward_backward(dW1, db1, dW2, db2, X, y, W1, b1, W2, b2, reg);
-
-    test_grad_check(W1, dW1, "W1", X, y, W1, b1, W2, b2, reg);
-    test_grad_check(b1, db1, "b1", X, y, W1, b1, W2, b2, reg);
-    test_grad_check(W2, dW2, "W2", X, y, W1, b1, W2, b2, reg);
-    test_grad_check(b2, db2, "b2", X, y, W1, b1, W2, b2, reg);
-
+    mat_free(Xb);
     mat_free(pre);
     mat_free(W1);
     mat_free(b1);
