@@ -23,16 +23,16 @@ int main() {
 
     // 2 layer-net.
     // initializing layer 1 parameters.
-    Mat W1 = mat_alloc(784, 10);    // Shape(784x10)
+    Mat W1 = mat_alloc(784, 100);    // Shape(784x100)
     mat_rand(W1, 0.01);
-    Mat b1 = mat_alloc(1, 10);
-    real b1val[10] = {0};
+    Mat b1 = mat_alloc(1, 100);
+    real b1val[100] = {0};
     memcpy(b1.data, b1val, sizeof(b1val));
 
     Mat pre = mat_alloc(X.rows, W1.cols);   // Shape(20, 10)
     Mat h = mat_alloc(pre.rows, pre.cols);  // Shape(20, 10)
 
-    Mat W2 = mat_alloc(10, 10); // Shape(10, 10)
+    Mat W2 = mat_alloc(100, 10); // Shape(10, 10)
     mat_rand(W2, 0.01);
     Mat b2 = mat_alloc(1, 10);
 
@@ -50,7 +50,7 @@ int main() {
     Mat dX = mat_alloc(X.rows, X.cols);
 
     real reg = 1e-4;
-    real lr = 0.1;
+    real lr = 0.5;
 
     // all.rows is 60000 images, but 10k images are kept for
     // a validation pass.
@@ -80,6 +80,12 @@ int main() {
         for(int it = 0; it < 500; it++) {
             get_batch(Xb, yb, X, y, idx, it * 100);
             loss = forward_backward(dW1, db1, dW2, db2, Xb, yb, W1, b1, W2, b2, reg);
+
+            // update-to-weight ratio.
+            if((it % 499) == 0) {
+                printf("Epoch %d\tU/W1: %e\n", epoch, (lr * mat_norm(dW1)) / mat_norm(W1));
+                printf("Epoch %d\tU/W2: %e\n", epoch, (lr * mat_norm(dW2)) / mat_norm(W2));
+            }
 
             sgd_update(W1, dW1, lr);
             sgd_update(W2, dW2, lr);

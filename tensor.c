@@ -1,6 +1,7 @@
 #include<stdlib.h>
 #include<stdio.h>
 #include<assert.h>
+#include<math.h>
 
 #include "tensor.h"
 
@@ -97,4 +98,13 @@ void mat_sum_rows(Mat out, Mat a) {
         }
         out.data[i] = sumOverColumn;
     }
+}
+
+// mat_norm: computes square root of sum of squares of terms of the tensor.
+real mat_norm(Mat m) {
+    real norm = 0.0;
+    for(int i = 0; i < m.rows * m.cols; i++) {
+        norm += (m.data[i] * m.data[i]);
+    }
+    return sqrt(norm);
 }

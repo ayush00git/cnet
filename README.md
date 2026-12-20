@@ -170,3 +170,10 @@ Epoch 4.        Loss: 0.300092
 Epoch 4.        Loss: 0.230771
 ```
 loss drops gradually from epoch 1 to epoch 2, but settles around 0.3 to 0.2 around last epoches.
+
+- train vs validation accuracy after each epoch. gap bw goth tells us two things,
+- - 1. if gap is higher, ofc with the train acc being much, then the net is overfitting, so fix is more data or increasing regularization.
+- - 2. if gap is smaller, but both are lower - the net is smaller and we need to make it bigg.
+checkout - [bff6cfb](https://github.com/ayush00git/cnet/commit/bff6cfb2235480d1a4c163bad705a309345e11f1)
+
+- update-to-weight ratio. better if it is 1e-3, it means each step changes the weight by 0.1%. it too low like 1e-5 indicates the lr is too low. checkout - []()
