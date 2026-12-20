@@ -63,25 +63,46 @@ int main() {
     Mat Xb = mat_alloc(100, X.cols);
     int yb[100];
 
+    Mat Xtr = { 50000, 784, all.data };
+    int *ytr = y_all;
+
+    Mat Xval = { 10000, 784, all.data + 50000 * 784 };
+    int *yval = y_all + 50000;
+
+    Mat probstr = mat_alloc(Xtr.rows, W2.cols);
+    Mat probsval = mat_alloc(Xval.rows, W2.cols);
     // the whole training loop with L2 regularization ran on a
-    // 50k set of training images. 100 batch, therefore a single batch would have 500 images.
+    // 50k set of training images. 500 batch, therefore a single batch would have 100 images.
     for(int epoch = 1; epoch <= 4; epoch++) {
+        real loss;
+        // the learning loop.
         shuffle(idx, 50000);
         for(int it = 0; it < 500; it++) {
             get_batch(Xb, yb, X, y, idx, it * 100);
-            real loss = forward_backward(dW1, db1, dW2, db2, Xb, yb, W1, b1, W2, b2, reg);
+            loss = forward_backward(dW1, db1, dW2, db2, Xb, yb, W1, b1, W2, b2, reg);
 
             sgd_update(W1, dW1, lr);
             sgd_update(W2, dW2, lr);
             sgd_update(b1, db1, lr);
-            sgd_update(b2, db2, lr);
-
-            if((it % 100) == 0) {
-                printf("Epoch %d.\tLoss: %f\n", epoch, loss);
-            }
+            sgd_update(b2, db2, lr);            
         }
+        // learning loop finishes.
+
+        // measuring for training set.
+        forward_probs(probstr, Xtr, W1, b1, W2, b2);
+        printf("Epoch %d.\tLoss: %f\tTraining Accuracy: %f\n", epoch, loss, evaluate_accuracy(probstr, ytr));
+        
+        // measuring for validation set.
+        forward_probs(probsval, Xval, W1, b1, W2, b2);
+        // no need of a backward pass and weights ain't being modified
+        // hence we do not even need the l2 loss here. think validation set pass
+        // as a testing set on a already trained net.
+        real valloss = cross_entropy_loss(probsval, yval);
+        printf("Epoch %d.\tLoss: %f\tValidation Accuracy: %f\n", epoch, valloss, evaluate_accuracy(probsval, yval));
     }
 
+    mat_free(probstr);
+    mat_free(probsval);
     mat_free(Xb);
     mat_free(pre);
     mat_free(W1);

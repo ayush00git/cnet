@@ -103,3 +103,26 @@ void get_batch(Mat Xb, int *yb, Mat X, int *y, int *idx, int start) {
         yb[i] = y[src];
     }
 }
+
+// forward_probs: fills the probs for all number of rows. needed for computing
+// the probs tensor over a mini-batch, or where the X set changes.
+void forward_probs(Mat probs, Mat X, Mat W1, Mat b1, Mat W2, Mat b2) {
+    // typical ahh forward pass.
+    Mat pre = mat_alloc(X.rows, W1.cols);
+    Mat h = mat_alloc(pre.rows, pre.cols);
+    Mat scores = mat_alloc(h.rows, W2.cols);
+
+    mat_mul(pre, X, W1);
+    mat_add_row(pre, b1);
+
+    relu(h, pre);
+
+    mat_mul(scores, h, W2);
+    mat_add_row(scores, b2);
+
+    softmax(probs, scores);
+
+    mat_free(scores);
+    mat_free(h);
+    mat_free(pre);
+}
