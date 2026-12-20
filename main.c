@@ -19,6 +19,9 @@ int main() {
     int n = 1000;
     int *y_all = load_mnist_labels("mnist_loader/data/MNIST/raw/train-labels-idx1-ubyte", &n);
 
+    Mat Xtest = load_mnist_images("mnist_loader/data/MNIST/raw/t10k-images-idx3-ubyte");     // shape(10000, 784)
+    int *ytest = load_mnist_labels("mnist_loader/data/MNIST/raw/t10k-labels-idx1-ubyte", &n);
+
     int *y = y_all;
 
     // 2 layer-net.
@@ -41,7 +44,7 @@ int main() {
     Mat db1 = mat_alloc(b1.rows, b1.cols);
 
     real reg = 1e-4;
-    real lr = 0.2;
+    real lr = 0.5;
     real mu = 0.9;
 
     // trying momentum_update instead of plain sgd_update.
@@ -90,16 +93,16 @@ int main() {
             // }
 
             // try these updates with lr=0.5
-            // sgd_update(W1, dW1, lr);
-            // sgd_update(W2, dW2, lr);
-            // sgd_update(b1, db1, lr);
-            // sgd_update(b2, db2, lr);
+            sgd_update(W1, dW1, lr);
+            sgd_update(W2, dW2, lr);
+            sgd_update(b1, db1, lr);
+            sgd_update(b2, db2, lr);
 
             // try these updates with lr=0.05.
-            momentum_update(W1, dW1, vW1, lr, mu);      
-            momentum_update(b1, db1, vb1, lr, mu);      
-            momentum_update(W2, dW2, vW2, lr, mu);      
-            momentum_update(b2, db2, vb2, lr, mu);      
+            // momentum_update(W1, dW1, vW1, lr, mu);      
+            // momentum_update(b1, db1, vb1, lr, mu);      
+            // momentum_update(W2, dW2, vW2, lr, mu);      
+            // momentum_update(b2, db2, vb2, lr, mu);      
         }
         // learning loop finishes.
 
@@ -123,6 +126,14 @@ int main() {
         // computing dead units produced due to relu, these don't update gradients.
         printf("Epoch %d.\tLoss: %f\tValidation Accuracy: %f\tDead units with lr %f: %d\n", epoch, valloss, evaluate_accuracy(probsval, yval), lr, dead);
     }
+
+    Mat probstest = mat_alloc(10000, W2.cols);
+    // testing the net's accuracy on the test set.
+    forward_probs(probstest, Xtest, W1, b1, W2, b2);
+
+    real testacc = evaluate_accuracy(probstest, ytest);
+    printf("Testing on a test set: \n");
+    printf("Testing Accuracy: %f", testacc);
 
     save_w1_filters(W1, "w1.pgm");
 
