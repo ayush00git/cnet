@@ -126,3 +126,24 @@ void forward_probs(Mat probs, Mat X, Mat W1, Mat b1, Mat W2, Mat b2) {
     mat_free(h);
     mat_free(pre);
 }
+
+int deactivated_neurons(Mat h, Mat pre) {
+    // h is a X.rows x W1.cols tensor (or pre.rows x pre.cols).
+    assert(h.rows == pre.rows && h.cols == pre.cols);
+    
+    relu(h, pre);
+    // every column of h that is completely set to 0 by the relu
+    // is a dead neuron with no activations. hence no gradient for it.
+    int dead = 0;
+    for(int j = 0; j < h.cols; j++) {
+        int alive = 0;
+        for(int i = 0; i < h.rows; i++) {
+            if(h.data[i * h.cols + j] > 0) {
+                alive = 1;
+                break;
+            }
+        }
+        if(!alive) dead++;
+    }
+    return dead;
+}
