@@ -193,3 +193,55 @@ Epoch 2.        Loss: 2.314232  Validation Accuracy: 10.900000  Dead units with 
 Epoch 3.        Loss: 2.312255  Validation Accuracy: 9.610000   Dead units with lr 5.000000: 98
 Epoch 4.        Loss: 2.310580  Validation Accuracy: 10.640000  Dead units with lr 5.000000: 98
 ```
+
+### 4. Momentum Update.
+momentum_update gives better results as compared to a plain sgd update as a less learning rate.
+
+sgd_update at lr=0.5
+```bash
+cnet on  main [!] via C v21.0.0-clang took 29s
+❯ gcc -O2 *.c -o a -lm && ./a
+Epoch 1.        Loss: 0.208132  Validation Accuracy: 93.610001  Dead units with lr 0.500000: 2
+Epoch 2.        Loss: 0.125950  Validation Accuracy: 96.160004  Dead units with lr 0.500000: 2
+Epoch 3.        Loss: 0.111175  Validation Accuracy: 96.559998  Dead units with lr 0.500000: 2
+Epoch 4.        Loss: 0.088015  Validation Accuracy: 97.330002  Dead units with lr 0.500000: 2
+```
+momentum_update at lr=0.05
+```bash
+cnet on  main [!] via C v21.0.0-clang
+❯ gcc -O2 *.c -o a -lm && ./a
+Epoch 1.        Loss: 0.180043  Validation Accuracy: 94.940002  Dead units with lr 0.050000: 0
+Epoch 2.        Loss: 0.129931  Validation Accuracy: 96.389999  Dead units with lr 0.050000: 0
+Epoch 3.        Loss: 0.109802  Validation Accuracy: 96.790001  Dead units with lr 0.050000: 0
+Epoch 4.        Loss: 0.099873  Validation Accuracy: 96.949997  Dead units with lr 0.050000: 0
+```
+
+### 5. Learning rate decay.
+Starting with a high learning rate at start may benefit because the parameters are far away from good. but as the learning process continues, a high learning rate just takes jumps around the good, never reaching the actual good. so every particular stance of epoch try decaying the learning rate, so the net starts with a high learning rate and a lower at the end.
+- constant lr = 0.5 on a sgd_update.
+```bash
+cnet on  main [!] via C v21.0.0-clang took 28s
+❯ gcc -O2 *.c -o a -lm && ./a
+Epoch 1.        Loss: 0.163422  Validation Accuracy: 95.309998  Dead units with lr 0.500000: 0
+Epoch 2.        Loss: 0.138120  Validation Accuracy: 96.050003  Dead units with lr 0.500000: 0
+Epoch 3.        Loss: 0.097814  Validation Accuracy: 97.260002  Dead units with lr 0.500000: 0
+Epoch 4.        Loss: 0.085290  Validation Accuracy: 97.470001  Dead units with lr 0.500000: 0
+Epoch 5.        Loss: 0.088814  Validation Accuracy: 97.449997  Dead units with lr 0.500000: 0
+Epoch 6.        Loss: 0.080098  Validation Accuracy: 97.760002  Dead units with lr 0.500000: 0
+Epoch 7.        Loss: 0.082572  Validation Accuracy: 97.400002  Dead units with lr 0.500000: 0
+Epoch 8.        Loss: 0.075387  Validation Accuracy: 97.739998  Dead units with lr 0.500000: 0
+```
+- lr = 0.5 with decaying half over every 2nd epoch.
+```bash
+cnet on  main [!] via C v21.0.0-clang took 27s
+❯ gcc -O2 *.c -o a -lm && ./a
+Epoch 1.        Loss: 0.166630  Validation Accuracy: 95.230003  Dead units with lr 0.500000: 0
+Epoch 2.        Loss: 0.146311  Validation Accuracy: 95.459999  Dead units with lr 0.250000: 0
+Epoch 3.        Loss: 0.107184  Validation Accuracy: 96.970001  Dead units with lr 0.250000: 0
+Epoch 4.        Loss: 0.096453  Validation Accuracy: 97.150002  Dead units with lr 0.125000: 0
+Epoch 5.        Loss: 0.090895  Validation Accuracy: 97.440002  Dead units with lr 0.125000: 0
+Epoch 6.        Loss: 0.087225  Validation Accuracy: 97.550003  Dead units with lr 0.062500: 0
+Epoch 7.        Loss: 0.085821  Validation Accuracy: 97.599998  Dead units with lr 0.062500: 0
+Epoch 8.        Loss: 0.085893  Validation Accuracy: 97.580002  Dead units with lr 0.031250: 0
+```
+lmao almost same. and constant lr one has a better accuracy, can;t say that but, it may be noise.

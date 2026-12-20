@@ -40,7 +40,7 @@ int main() {
     Mat db1 = mat_alloc(b1.rows, b1.cols);
 
     real reg = 1e-4;
-    real lr = 0.1;
+    real lr = 0.5;
     real mu = 0.9;
 
     // trying momentum_update instead of plain sgd_update.
@@ -74,7 +74,7 @@ int main() {
     Mat hval = mat_alloc(preval.rows, preval.cols);
     // the whole training loop with L2 regularization ran on a
     // 50k set of training images. 500 batch, therefore a single batch would have 100 images.
-    for(int epoch = 1; epoch <= 4; epoch++) {
+    for(int epoch = 1; epoch <= 8; epoch++) {
         real loss;
         // the learning loop.
         shuffle(idx, 50000);
@@ -89,23 +89,23 @@ int main() {
             // }
 
             // try these updates with lr=0.5
-            // sgd_update(W1, dW1, lr);
-            // sgd_update(W2, dW2, lr);
-            // sgd_update(b1, db1, lr);
-            // sgd_update(b2, db2, lr);
+            sgd_update(W1, dW1, lr);
+            sgd_update(W2, dW2, lr);
+            sgd_update(b1, db1, lr);
+            sgd_update(b2, db2, lr);
 
             // try these updates with lr=0.05.
-            momentum_update(W1, dW1, vW1, lr, mu);      
-            momentum_update(b1, db1, vb1, lr, mu);      
-            momentum_update(W2, dW2, vW2, lr, mu);      
-            momentum_update(b2, db2, vb2, lr, mu);      
+            // momentum_update(W1, dW1, vW1, lr, mu);      
+            // momentum_update(b1, db1, vb1, lr, mu);      
+            // momentum_update(W2, dW2, vW2, lr, mu);      
+            // momentum_update(b2, db2, vb2, lr, mu);      
         }
         // learning loop finishes.
 
         // measuring for training set.
         // forward_probs(probstr, Xtr, W1, b1, W2, b2);
         // printf("Epoch %d.\tLoss: %f\tTraining Accuracy: %f\n", epoch, loss, evaluate_accuracy(probstr, ytr));
-
+        // if((epoch % 2) == 0) lr *= 0.5;
 
         // computing for validation set.
         mat_mul(preval, Xval, W1);
