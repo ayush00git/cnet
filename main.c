@@ -10,6 +10,7 @@
 #include "l2_reg.h"
 #include "train.h"
 #include "test.h"
+#include "visualize.h"
 
 int main() {
     srand(time(NULL));
@@ -40,7 +41,7 @@ int main() {
     Mat db1 = mat_alloc(b1.rows, b1.cols);
 
     real reg = 1e-4;
-    real lr = 0.5;
+    real lr = 0.2;
     real mu = 0.9;
 
     // trying momentum_update instead of plain sgd_update.
@@ -89,16 +90,16 @@ int main() {
             // }
 
             // try these updates with lr=0.5
-            sgd_update(W1, dW1, lr);
-            sgd_update(W2, dW2, lr);
-            sgd_update(b1, db1, lr);
-            sgd_update(b2, db2, lr);
+            // sgd_update(W1, dW1, lr);
+            // sgd_update(W2, dW2, lr);
+            // sgd_update(b1, db1, lr);
+            // sgd_update(b2, db2, lr);
 
             // try these updates with lr=0.05.
-            // momentum_update(W1, dW1, vW1, lr, mu);      
-            // momentum_update(b1, db1, vb1, lr, mu);      
-            // momentum_update(W2, dW2, vW2, lr, mu);      
-            // momentum_update(b2, db2, vb2, lr, mu);      
+            momentum_update(W1, dW1, vW1, lr, mu);      
+            momentum_update(b1, db1, vb1, lr, mu);      
+            momentum_update(W2, dW2, vW2, lr, mu);      
+            momentum_update(b2, db2, vb2, lr, mu);      
         }
         // learning loop finishes.
 
@@ -122,6 +123,8 @@ int main() {
         // computing dead units produced due to relu, these don't update gradients.
         printf("Epoch %d.\tLoss: %f\tValidation Accuracy: %f\tDead units with lr %f: %d\n", epoch, valloss, evaluate_accuracy(probsval, yval), lr, dead);
     }
+
+    save_w1_filters(W1, "w1.pgm");
 
     mat_free(vW1);
     mat_free(vb1);

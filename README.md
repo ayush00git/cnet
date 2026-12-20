@@ -232,7 +232,7 @@ Epoch 7.        Loss: 0.082572  Validation Accuracy: 97.400002  Dead units with 
 Epoch 8.        Loss: 0.075387  Validation Accuracy: 97.739998  Dead units with lr 0.500000: 0
 ```
 - lr = 0.5 with decaying half over every 2nd epoch.
-```bash
+```sh
 cnet on  main [!] via C v21.0.0-clang took 27s
 ❯ gcc -O2 *.c -o a -lm && ./a
 Epoch 1.        Loss: 0.166630  Validation Accuracy: 95.230003  Dead units with lr 0.500000: 0
@@ -245,3 +245,7 @@ Epoch 7.        Loss: 0.085821  Validation Accuracy: 97.599998  Dead units with 
 Epoch 8.        Loss: 0.085893  Validation Accuracy: 97.580002  Dead units with lr 0.031250: 0
 ```
 lmao almost same. and constant lr one has a better accuracy, can;t say that but, it may be noise.
+
+### 6. Visualizing the first layer. W1
+![alt text](w1.png)
+this is what the net sees.
