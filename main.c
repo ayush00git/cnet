@@ -40,7 +40,15 @@ int main() {
     Mat db1 = mat_alloc(b1.rows, b1.cols);
 
     real reg = 1e-4;
-    real lr = 5;
+    real lr = 0.1;
+    real mu = 0.9;
+
+    // trying momentum_update instead of plain sgd_update.
+    Mat vW1 = mat_alloc(W1.rows, W1.cols);
+    Mat vb1 = mat_alloc(b1.rows, b1.cols);
+    Mat vW2 = mat_alloc(W2.rows, W2.cols);
+    Mat vb2 = mat_alloc(b2.rows, b2.cols);
+
 
     // all.rows is 60000 images, but 10k images are kept for
     // a validation pass.
@@ -80,10 +88,17 @@ int main() {
             //     printf("Epoch %d\tU/W2: %e\n", epoch, (lr * mat_norm(dW2)) / mat_norm(W2));
             // }
 
-            sgd_update(W1, dW1, lr);
-            sgd_update(W2, dW2, lr);
-            sgd_update(b1, db1, lr);
-            sgd_update(b2, db2, lr);            
+            // try these updates with lr=0.5
+            // sgd_update(W1, dW1, lr);
+            // sgd_update(W2, dW2, lr);
+            // sgd_update(b1, db1, lr);
+            // sgd_update(b2, db2, lr);
+
+            // try these updates with lr=0.05.
+            momentum_update(W1, dW1, vW1, lr, mu);      
+            momentum_update(b1, db1, vb1, lr, mu);      
+            momentum_update(W2, dW2, vW2, lr, mu);      
+            momentum_update(b2, db2, vb2, lr, mu);      
         }
         // learning loop finishes.
 
@@ -108,6 +123,10 @@ int main() {
         printf("Epoch %d.\tLoss: %f\tValidation Accuracy: %f\tDead units with lr %f: %d\n", epoch, valloss, evaluate_accuracy(probsval, yval), lr, dead);
     }
 
+    mat_free(vW1);
+    mat_free(vb1);
+    mat_free(vW2);
+    mat_free(vb2);
     mat_free(preval);
     mat_free(hval);
     mat_free(probstr);

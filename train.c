@@ -147,3 +147,14 @@ int deactivated_neurons(Mat h, Mat pre) {
     }
     return dead;
 }
+
+// momentum_update: Momentum keeps a velocity v for every weight,
+// a running memory of past gradients.
+// v = μ · v − lr · dW
+// W = W + v
+void momentum_update(Mat W, Mat dW, Mat v, real lr, real mu) {
+    for(int i = 0; i < W.rows * W.cols; i++) {
+        v.data[i] = (mu * v.data[i]) - (lr * dW.data[i]);
+        W.data[i] += v.data[i];
+    }
+}

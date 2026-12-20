@@ -177,7 +177,7 @@ loss drops gradually from epoch 1 to epoch 2, but settles around 0.3 to 0.2 arou
 checkout - [bff6cfb](https://github.com/ayush00git/cnet/commit/bff6cfb2235480d1a4c163bad705a309345e11f1)
 
 - update-to-weight ratio. better if it is 1e-3, it means each step changes the weight by 0.1%. it too low like 1e-5 indicates the lr is too low. checkout - [9b19e09](https://github.com/ayush00git/cnet/commit/9b19e09213d06bd1e83f1bea55ebdc63b65524fb).
-- dead relu. relu deactivates -ve weight, so those neurons doesn;t accounts in gradient updates, wasting capacity. checkout - [d585595](https://github.com/ayush00git/cnet/commit/d5855956bfb1bfc811ae0cefea88d9055bad61f7)
+- dead relu. relu deactivates -ve weight, so those neurons doesn;t accounts in gradient updates, wasting capacity. because high lr turns the weights to much -ve magnitude (vanilla update) checkout - [d585595](https://github.com/ayush00git/cnet/commit/d5855956bfb1bfc811ae0cefea88d9055bad61f7)
 ```bash
 cnet on  main [!] via C v21.0.0-clang
 ❯ gcc -O2 *.c -o a -lm && ./a
