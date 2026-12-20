@@ -142,3 +142,31 @@ b2[1]  ana=5.067741e-02  num=5.067741e-02  rel=1.416267e-10
 b2[8]  ana=5.066613e-02  num=5.066613e-02  rel=1.886334e-10
 ```
 well below the recommended range of 1e-4.
+
+### 3. Babysitting the Learning process.
+- instead of gradient updates per image, we do it over a mini-batch of training set, validation set exluding. checkout - [e538429](https://github.com/ayush00git/cnet/commit/e5384290fc72a2b520d3401eb820e065621028b5)
+```bash
+cnet on  main [!] via C v21.0.0-clang
+❯ gcc *.c -o a -lm && ./a
+Epoch 1.        Loss: 2.302607
+Epoch 1.        Loss: 1.984884
+Epoch 1.        Loss: 0.689893
+Epoch 1.        Loss: 0.579863
+Epoch 1.        Loss: 0.489689
+Epoch 2.        Loss: 0.384072
+Epoch 2.        Loss: 0.352828
+Epoch 2.        Loss: 0.391180
+Epoch 2.        Loss: 0.495125
+Epoch 2.        Loss: 0.238729
+Epoch 3.        Loss: 0.263587
+Epoch 3.        Loss: 0.344589
+Epoch 3.        Loss: 0.323470
+Epoch 3.        Loss: 0.290957
+Epoch 3.        Loss: 0.510977
+Epoch 4.        Loss: 0.285562
+Epoch 4.        Loss: 0.292724
+Epoch 4.        Loss: 0.227405
+Epoch 4.        Loss: 0.300092
+Epoch 4.        Loss: 0.230771
+```
+loss drops gradually from epoch 1 to epoch 2, but settles around 0.3 to 0.2 around last epoches.
