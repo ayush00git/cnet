@@ -135,7 +135,7 @@ void test_grad_check(Mat param, Mat dparam, const char* name, Mat X, int *y, Mat
 
         param.data[k] = org;
 
-        real denom = fabs(fmax(anl, num));
+        real denom = fmax(fabs(anl), fabs(num));
         real relative_error = (denom == 0) ? 0 : fabs(anl - num) / denom;   // 0 means test pass.
         printf("%s[%d]  ana=%e  num=%e  rel=%e\n", name, k, anl, num, relative_error);
     }

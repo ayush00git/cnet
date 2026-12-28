@@ -6,3 +6,4 @@ mnist_loader/README.md
 mnist_loader/pyproject.toml
 mnist_loader/src/
 mnist_loader/uv.lock
+build/
